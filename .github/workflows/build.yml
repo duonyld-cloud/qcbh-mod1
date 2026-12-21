@@ -1,0 +1,35 @@
+name: Build
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build MelonLoader
+        run: dotnet build MyQcbhMod.csproj -c Release -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyQcbhMod-dll
+          path: out/MyQcbhMod.dll
+
+      - name: Build MOD_QcbhMod
+        run: |
+          rm -rf obj
+          dotnet build MOD_QcbhMod.csproj -c Release -o out-game
+      - name: Package MOD_QcbhMod
+        run: |
+          mkdir -p pkg/MOD_QcbhMod/ModCode/dll
+          cp out-game/MOD_QcbhMod.dll pkg/MOD_QcbhMod/ModCode/dll/
+          cp ModExportData.cache pkg/MOD_QcbhMod/
+          cp ModProjectPreview.png pkg/MOD_QcbhMod/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MOD_QcbhMod-package
+          path: pkg/MOD_QcbhMod
