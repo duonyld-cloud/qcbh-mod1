@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Bản "mod gốc của game" (MOD_QcbhMod): dùng chung toàn bộ mã với bản MelonLoader,
+       chỉ thay lớp MelonLoader bằng MelonShim.cs và nạp qua ModMain.cs. -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>MOD_QcbhMod</AssemblyName>
+    <RootNamespace>MOD_QcbhMod</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DefineConstants>$(DefineConstants);GAMEMOD</DefineConstants>
+    <NoWarn>$(NoWarn);CS8981;CS0108;CS1591;CS0436</NoWarn>
+  </PropertyGroup>
+
+  <!-- Thư viện game: để trong libs/ hoặc để thẳng ở thư mục gốc đều được (bỏ MelonLoader.dll) -->
+  <ItemGroup>
+    <Reference Include="libs/*.dll;*.dll" Exclude="libs/MelonLoader.dll;MelonLoader.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>MyQcbhMod</AssemblyName>
+    <RootNamespace>MyQcbhMod</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS8981;CS0108;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- ModMain.cs va MelonShim.cs chi danh cho ban MOD_QcbhMod.csproj -->
+  <ItemGroup>
+    <Compile Remove="ModMain.cs;MelonShim.cs" />
+  </ItemGroup>
+
+  <!-- Thu vien game nam trong thu muc libs/ (xem libs/README.txt) -->
+  <ItemGroup>
+    <Reference Include="libs/*.dll;*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
